@@ -2,13 +2,15 @@
 
 ## Para jugar / To play
 
-**No descargues el código (botón verde «Code»): no trae la traducción lista.** Descarga el zip de la última versión en **[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish/releases/latest)** (`Yakuza.6.-.Traduccion.al.espanol.v1.0.6.zip`), descomprímelo en una carpeta, haz doble clic en **`INSTALAR o QUITAR.bat`** y escribe `1` (instalar). El instalador encuentra el juego de Steam solo y guarda una copia de los archivos originales para poder quitarla. Lee el `LEEME.txt` del zip.
+**No descargues el código (botón verde «Code»): no trae la traducción lista.** Descarga el zip de la última versión en **[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest)** (`Yakuza.6.-.Traduccion.al.espanol.v1.0.6.zip`), descomprímelo en una carpeta, haz doble clic en **`INSTALAR o QUITAR.bat`** y escribe `1` (instalar). El instalador encuentra el juego de Steam solo y guarda una copia de los archivos originales para poder quitarla. Lee el `LEEME.txt` del zip.
 
-*Do not download the source (green «Code» button): it does not contain the ready translation.* Get the zip from **[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish/releases/latest)**, unzip it into a folder, double-click **`INSTALAR o QUITAR.bat`** and type `1` (install). The installer finds the Steam game by itself and backs up the original files so it can be removed.
+*Do not download the source (green «Code» button): it does not contain the ready translation.* Get the zip from **[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest)**, unzip it into a folder, double-click **`INSTALAR o QUITAR.bat`** and type `1` (install). The installer finds the Steam game by itself and backs up the original files so it can be removed.
 
 **¿Quieres corregir esta traducción, pasarla a otro idioma o traducir otro Yakuza?** Usa las **[herramientas y la guía paso a paso](https://github.com/NMUI-dev/Yakuza-6-Herramientas-de-traduccion)**, con ParTool y reARMP incluidos.
 
-**Para compilarla tú mismo:** guía paso a paso en español en **[COMPILAR.md](COMPILAR.md)**. **`PREPARAR TODO.bat`** descarga de una vez todo lo necesario (Python, ParTool, reARMP, texconv y las fuentes), comprobando cada archivo.
+**Para compilarla tú mismo y jugarla:** guía paso a paso en español en **[COMPILAR.md](COMPILAR.md)**. La forma fácil, que es la que usamos para publicar desde la v1.0.4, son dos `.bat` (**`EXTRAER textos.bat`** y **`APLICAR textos.bat`** de las [herramientas](https://github.com/NMUI-dev/Yakuza-6-Herramientas-de-traduccion)): rehacen los archivos del juego desde la traducción y salen con el mismo contenido que los del zip publicado (comprobado el 25-12-2026).
+
+**Género:** cuántos problemas de género se corrigieron en cada versión (cifras exactas), qué se revisó, qué se pasó y qué tener en cuenta: **[GENERO_POR_VERSION.md](GENERO_POR_VERSION.md)**.
 
 The rest of this page is the source code, for people who want to rebuild or check the mod.
 
@@ -124,7 +126,7 @@ trabajo/revision_steam_0511/   v1.0.4 review: fixes, speakers and their gender, 
 
 ## How to build
 
-Clone the repository to `C:\Mods\yakuza6` (a few scripts have that working folder hard-coded) and run all
+Clone the repository to `E:\Mods\yakuza6` (a few scripts have that working folder hard-coded) and run all
 commands from there in Git Bash. `GAME` is your game folder, e.g.
 `GAME="/d/SteamLibrary/steamapps/common/Yakuza 6 - The Song of Life"`.
 
@@ -183,7 +185,7 @@ Each texture spec lists the English text box, the Spanish text, font, size and c
 text (transparent pixels, or LaMa inpainting on opaque backgrounds), draw the Spanish text, and save the DDS with the
 original header and mipmaps (`v101_bloques.py` keeps the original DXT blocks outside the edited boxes).
 `v101_armar.sh` also copies the result to `entrega_v1.0.2/archivos/` and makes the release archives (WinRAR); the
-paths at its top assume the working folder `C:\Mods\yakuza6`.
+paths at its top assume the working folder `E:\Mods\yakuza6`.
 
 ### 5. Package
 

@@ -1,28 +1,83 @@
-# Cómo compilar la traducción de Yakuza 6 desde el código
+# Cómo compilar la traducción de Yakuza 6: The Song of Life y jugarla
 
-Esto es para quien quiera **rehacer o revisar** la traducción. **Para jugar no hace falta:** descarga el zip de
-[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish/releases/latest), descomprímelo y
-abre `INSTALAR o QUITAR.bat`.
+Hay dos formas. **La A es la que usamos para publicar** desde la v1.0.4, y es la que te recomendamos: dos `.bat`
+rehacen los archivos del juego a partir de la traducción, y salen **con el mismo contenido** que los del zip publicado.
+Comprobado el 25-12-2026 con la v1.0.6 (`herramientas/probar_compilar.py`): de 222 archivos, 188 son idénticos byte a byte; en los
+otros 34 (escenas `extra/hact/e/*.par`) solo cambia la fecha de armado que guarda cada `.par`. La B, desde el código fuente, es para quien quiera ver cómo se hizo todo.
 
-## Lo que necesitas
+Si solo quieres jugar, no hace falta compilar nada: descarga el zip de
+[Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest), descomprímelo y abre `INSTALAR o QUITAR.bat`.
+
+## A. Con los .bat (fácil; APLICAR tarda unos 40 minutos porque recomprime `talk.par`, de 362 MB)
+
+### Lo que necesitas
+
+- Windows 10/11 y *Yakuza 6: The Song of Life* de Steam, en inglés.
+- [Python 3](https://www.python.org/downloads/). Al instalarlo, marca **«Add python.exe to PATH»**. No hace falta nada más:
+  ParTool y reARMP ya vienen en las herramientas.
+
+### Pasos
+
+1. **Descarga la traducción:** el zip de la última versión en [Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest). Descomprímelo en una carpeta tuya, por
+   ejemplo `Documentos\Yakuza 6 espanol`. Dentro verás `archivos`, `INSTALAR o QUITAR.bat` y `LEEME.txt`.
+2. **Descarga las herramientas:** en [Yakuza-6-Herramientas-de-traduccion](https://github.com/NMUI-dev/Yakuza-6-Herramientas-de-traduccion), botón verde **Code → Download ZIP** (o el zip
+   «Herramientas para traduccion» de sus Releases). Descomprímelo **dentro** de la carpeta del paso 1, en una carpeta
+   llamada `Herramientas para traduccion`, junto a `archivos`:
+   ```
+   Yakuza 6 espanol\
+     archivos\
+     INSTALAR o QUITAR.bat
+     Herramientas para traduccion\
+       EXTRAER textos.bat
+       APLICAR textos.bat
+       herramienta_traduccion.py ...
+   ```
+3. **Doble clic en `EXTRAER textos.bat`.** Lee los archivos originales en inglés y crea
+   `Herramientas para traduccion\trabajo\textos.csv`, con el inglés y el español de cada texto (29.510 textos distintos).
+   - Necesita el juego **sin** la traducción. Si ya la instalaste desde esta misma carpeta, usa solo la copia de los
+     originales que guardó el instalador (`respaldo_original`). Si la instalaste desde otra carpeta, quítala primero
+     (`INSTALAR o QUITAR.bat`, opción 2) o usa Steam → Propiedades → Archivos instalados → **Verificar integridad**.
+   - También puedes decirle dónde están los originales:
+     `python herramienta_traduccion.py extraer --ingles "<carpeta data del juego en inglés>"`.
+4. **(Opcional) Cambia lo que quieras** en la columna `espanol` de `textos.csv` (Excel o LibreOffice; guárdalo como CSV
+   UTF-8). Si no tocas nada, el resultado es exactamente la versión publicada.
+5. **Doble clic en `APLICAR textos.bat`.** Arma los archivos del juego en `Herramientas para traduccion\salida` y los
+   copia encima de `archivos`.
+6. **Instálalo:** doble clic en `INSTALAR o QUITAR.bat` (en la carpeta del paso 1) y escribe `1`. Busca el juego de Steam
+   solo y guarda los originales para poder quitarla después (opción 2). Abre el juego y a jugar.
+
+### Si algo falla
+
+- *«Falta Python 3»*: instálalo marcando «Add python.exe to PATH» y vuelve a abrir el `.bat`.
+- *«El juego de Steam ya tiene la traducción puesta…»*: mira el paso 3.
+- El antivirus avisa de `ParTool.exe`: es el programa original de Kaplas80; en el README de las herramientas está su
+  SHA-256 para comprobarlo.
+- Las imágenes traducidas y la fuente no se rehacen con los `.bat`: van ya hechas en `archivos`. Para rehacer también eso,
+  usa la forma B.
+
+## B. Desde el código fuente (avanzado)
+
+Esto rehace TODO (textos, imágenes y fuente) con nuestros scripts. Los scripts tienen la carpeta de trabajo escrita dentro: pon el código exactamente donde dice el paso 1.
+
+### Lo que necesitas
 
 - Windows 10/11 y *Yakuza 6: The Song of Life* de Steam (versión en inglés, la actual de Steam).
 - [Git para Windows](https://git-scm.com/download/win) (trae **Git Bash**, donde se escriben los comandos de abajo).
 - Todo lo demás lo baja **`PREPARAR TODO.bat`** (paso 2).
 
-## 1. Descargar el código
+### 1. Descargar el código
 
-Ponlo en `C:\Mods\yakuza6`: algunos scripts tienen esa carpeta escrita dentro. En Git Bash:
+Ponlo en `E:\Mods\yakuza6`: algunos scripts tienen esa carpeta escrita dentro. En Git Bash:
 
 ```bash
-mkdir -p /c/Mods && cd /c/Mods
-git clone https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish.git yakuza6
+mkdir -p /e/Mods && cd /e/Mods
+git clone https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish.git yakuza6
 cd yakuza6
 ```
 
-(Sin Git: botón verde **Code → Download ZIP** y descomprímelo como `C:\Mods\yakuza6`.)
+(Sin Git: botón verde **Code → Download ZIP** y descomprímelo como `E:\Mods\yakuza6`.)
 
-## 2. Descargar todo lo necesario de una vez
+### 2. Descargar todo lo necesario de una vez
 
 Doble clic en **`PREPARAR TODO.bat`**. Hace esto solo, comprobando la SHA-256 de cada archivo:
 
@@ -38,7 +93,7 @@ Doble clic en **`PREPARAR TODO.bat`**. Hace esto solo, comprobando la SHA-256 de
 Puedes abrirlo las veces que quieras: lo que ya está bien no se vuelve a bajar. Con
 `PREPARAR TODO.bat -SoloTexto` instala solo lo necesario para el texto (sin los 3 GB de imágenes).
 
-## 3. Copiar y desempaquetar los archivos del juego
+### 3. Copiar y desempaquetar los archivos del juego
 
 Nunca se toca la carpeta de Steam: se trabaja con copias. Cambia `GAME` por la carpeta de tu juego:
 
@@ -57,7 +112,7 @@ python herramientas/sacar_talk.py
 
 (`sound_label.bin` y `ui_layer_text.bin` no se convierten: no hacen falta.)
 
-## 4. Texto
+### 4. Texto
 
 ```bash
 python herramientas/aplicar_db.py trabajo/v5/db_e                                  # las 187 tablas traducidas
@@ -67,14 +122,14 @@ python herramientas/aplicar_talk.py trabajo/original/talk.par trabajo/v5/talk.pa
 La traducción está en `trabajo/lotes/lote_NNN_es.json`. `herramientas/validar_lote.py` revisa cada lote (etiquetas,
 saltos de línea, límite de bytes y letras que la fuente puede dibujar).
 
-## 5. Fuente
+### 5. Fuente
 
 ```bash
 python herramientas/letras_es.py trabajo/extraido/font/e trabajo/font_add_final/e trabajo/lotes   # añade á é í ó ú ü ñ ¿ ¡
 python herramientas/letras_ascii.py                                                               # -> trabajo/font_es_v5.par
 ```
 
-## 6. Texturas con texto (`ui.par`)
+### 6. Texturas con texto (`ui.par`)
 
 Necesita los paquetes de imágenes del paso 2.
 
@@ -87,7 +142,7 @@ bash herramientas/v101_armar.sh                 # el resto de atlas -> trabajo/u
 `v101_armar.sh` también copia el resultado a `entrega_v1.0.2/archivos/` y, si tienes WinRAR, crea los archivos de la
 versión.
 
-## 7. Armar el mod
+### 7. Armar el mod
 
 Copia junto a los archivos de `entrega/`, dentro de una carpeta `archivos/`:
 
@@ -100,7 +155,7 @@ Copia junto a los archivos de `entrega/`, dentro de una carpeta `archivos/`:
 
 Esa carpeta es el mod: `INSTALAR o QUITAR.bat` lo instala en el juego (guarda antes los originales) y lo quita.
 
-## 8. v1.0.4 (correcciones de la revisión de Steam)
+### 8. v1.0.4 (correcciones de la revisión de Steam)
 
 La v1.0.4 es la v1.0.3 con 12 correcciones (género, sentido y dos erratas), hechas con las
 [herramientas de traducción](https://github.com/NMUI-dev/Yakuza-6-Herramientas-de-traduccion) sobre el paquete v1.0.3:

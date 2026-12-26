@@ -2,7 +2,7 @@
 
 Trampas que nos encontramos traduciendo *Yakuza 6* y cómo evitarlas. La guía general (Yakuza 5, la misma familia de
 juegos) está en el repositorio del Yakuza 5:
-https://github.com/NMUI-dev/Yakuza-5-Remastered-Espa-ol-Spanish/blob/main/LECCIONES_PARA_TRADUCTORES.md
+https://github.com/NMUI-dev/Yakuza-5-Remastered-Espanol-Spanish/blob/main/LECCIONES_PARA_TRADUCTORES.md
 
 ## Textos
 - **Frases de UNA palabra** («Thanks.», «Right.», «Yeah.»): un filtro de «¿es texto o código?» que exige un espacio las
