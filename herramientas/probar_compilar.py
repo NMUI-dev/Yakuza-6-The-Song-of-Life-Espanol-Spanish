@@ -111,7 +111,7 @@ def main():
               f'{len(distintos)} distintos; {len(sin_par)} sin pareja en el zip; el zip trae {len(publicados)} archivos '
               f'(los que no arma la herramienta son imágenes y la fuente, que van ya hechas en el zip).', flush=True)
         partool = os.path.join(HERR, 'programas', 'ParTool', 'ParTool.exe')
-        for r in distintos[:20]:
+        for r in distintos:   # todos (antes solo los 20 primeros: los demás contaban como distintos sin mirarlos)
             print('  DISTINTO:', r, os.path.getsize(os.path.join(SAL, r)), os.path.getsize(os.path.join(ARC, r)), flush=True)
             if r.endswith('.par') and os.path.exists(partool):   # qué hay distinto DENTRO del .par (y de los .par que lleva dentro)
                 n_hojas, malas = compara_par(partool, os.path.join(SAL, r), os.path.join(ARC, r), os.path.join(T, 'dif'), 0)

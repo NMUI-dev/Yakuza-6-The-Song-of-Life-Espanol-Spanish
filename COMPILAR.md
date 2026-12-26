@@ -3,7 +3,8 @@
 Hay dos formas. **La A es la que usamos para publicar** desde la v1.0.4, y es la que te recomendamos: dos `.bat`
 rehacen los archivos del juego a partir de la traducción, y salen **con el mismo contenido** que los del zip publicado.
 Comprobado el 25-12-2026 con la v1.0.6 (`herramientas/probar_compilar.py`): de 222 archivos, 188 son idénticos byte a byte; en los
-otros 34 (escenas `extra/hact/e/*.par`) solo cambia la fecha de armado que guarda cada `.par`. La B, desde el código fuente, es para quien quiera ver cómo se hizo todo.
+otros 34 (33 escenas de `extra/hact` y `talk.par`) los archivos de dentro son idénticos y solo cambia la fecha de armado que guarda
+cada `.par`: 222 de 222 con el mismo contenido. La B, desde el código fuente, es para quien quiera ver cómo se hizo todo.
 
 Si solo quieres jugar, no hace falta compilar nada: descarga el zip de
 [Releases](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest), descomprímelo y abre `INSTALAR o QUITAR.bat`.
